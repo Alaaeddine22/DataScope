@@ -1,0 +1,224 @@
+\documentclass[11pt, a4paper]{article}
+% --- Essential Packages ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{tcolorbox}
+\usepackage{listings}
+\usepackage{graphicx}
+
+% --- Color Definitions ---
+\definecolor{primary}{RGB}{15, 23, 42}      % BG_DARK (Slate)
+\definecolor{secondary}{RGB}{59, 130, 246}  % PRIMARY (Blue)
+\definecolor{success}{RGB}{16, 185, 129}    % SUCCESS (Emerald)
+\definecolor{danger}{RGB}{239, 68, 68}      % DANGER (Red)
+\definecolor{lightbg}{RGB}{248, 250, 252}   % Off-white
+\definecolor{boxframe}{RGB}{226, 232, 240}  % BORDER
+
+% --- Typography & Layout ---
+\setlength{\parskip}{0.6em}
+\setlength{\parindent}{0pt}
+\renewcommand{\baselinestretch}{1.15}
+
+% --- Header/Footer ---
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\lhead{\color{gray}\small\textbf{DataScope Professional} $\cdot$ Rapport d'Analyse}
+\rhead{\color{gray}\small v2.0}
+\cfoot{\color{gray}\small Page \thepage\ of \pageref{LastPage}}
+
+% --- Section Styling ---
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{primary}}{\thesection}{0.5em}{}
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{secondary}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{2em}{1em}
+\titlespacing*{\subsection}{0pt}{1.5em}{0.5em}
+
+% --- Custom Boxes ---
+\newtcolorbox{minimalbox}[1]{
+  colback=lightbg,
+  colframe=boxframe,
+  title=\textbf{#1},
+  coltitle=primary,
+  fonttitle=\small\bfseries,
+  boxrule=0.5pt,
+  arc=2mm,
+  left=4mm, right=4mm, top=3mm, bottom=3mm,
+  sharp corners=south
+}
+
+% --- Listings (Python) ---
+\lstset{
+  language=Python,
+  basicstyle=\ttfamily\footnotesize\color{primary},
+  keywordstyle=\bfseries\color{secondary},
+  commentstyle=\color{gray},
+  stringstyle=\color{success},
+  breaklines=true,
+  frame=single,
+  rulecolor=\color{boxframe},
+  backgroundcolor=\color{lightbg}
+}
+
+% --- Links ---
+\hypersetup{
+    colorlinks=true,
+    linkcolor=secondary,
+    urlcolor=secondary,
+    pdftitle={DataScope - Analyse des Gares},
+    pdfauthor={Yasser KHATTACH}
+}
+
+\begin{document}
+
+% --- Page de Titre ---
+\begin{titlepage}
+    \centering
+    \vspace*{3cm}
+    
+    {\Huge \bfseries \color{primary} DataScope Professional}
+    
+    \vspace{0.5cm}
+    {\Large \color{secondary} Analyse Multidimensionnelle du Réseau Ferroviaire}
+    
+    \vspace{1.5cm}
+    {\large \textbf{Sujet : Les Gares}}
+    
+    \vspace{4cm}
+    
+    {\large \textbf{Spécifications Techniques \& Rapport d'Architecture}}
+    
+    \vspace{0.5cm}
+    {\small Édition Professionnelle $\cdot$ Clean Architecture 100\%}
+    
+    \vfill
+    
+    \textbf{Préparé Par}\\ 
+    \textbf{Yasser KHATTACH}\\
+    
+    \vspace{1cm}
+    {\small \today}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{Introduction et Vision du Projet}
+\label{sec:intro}
+
+\begin{minimalbox}{Résumé Exécutif}
+\textbf{DataScope} est une suite logicielle d'analyse de données avancée conçue pour l'étude quantitative et qualitative du réseau des gares. En utilisant des techniques de \textbf{Machine Learning} (Clustering, ACP) et de \textbf{Cybersécurité}, le projet permet de transformer des données brutes en insights stratégiques pour l'optimisation des flux et la sécurité des infrastructures.
+\end{minimalbox}
+
+\subsection{Contexte du Sujet : Les Gares}
+La gestion des gares modernes nécessite une analyse fine de plusieurs dimensions :
+\begin{itemize}[leftmargin=*, label=$\bullet$]
+    \item \textbf{Flux de Voyageurs :} Analyse du trafic (ACP) pour identifier les gares pivots.
+    \item \textbf{Typologie des Services :} Classification (Clustering) des gares selon les services offerts (commerce, guichets, accessibilité).
+    \item \textbf{Sécurité :} Détection d'anomalies logistiques ou de comportements atypiques via les algorithmes de scan de sécurité.
+\end{itemize}
+
+\section{Objectifs et Valeur Ajoutée}
+\label{sec:objectives}
+
+\subsection{Objectifs Analytiques}
+\begin{enumerate}
+    \item \textbf{Réduction de Dimension :} Utiliser l'ACP pour simplifier les variables complexes (fréquentation, retards, satisfaction).
+    \item \textbf{Segmentation Machine Learning :} Identifier des groupes homogènes de gares pour des politiques d'investissement ciblées.
+    \item \textbf{Analyse des Correspondances (AFC) :} Étudier les liens entre les régions et les types de services ferroviaires.
+\end{enumerate}
+
+\subsection{Indicateurs de Performance (KPI)}
+\begin{center}
+\begin{tabularx}{0.9\textwidth}{l X}
+\toprule
+\textbf{Métrique} & \textbf{Cible} \\
+\midrule
+Robustesse Architecturale & Conformité "Clean Architecture" à 100\% \\
+Précision du Modèle RF & $>85\%$ sur la prédiction des clusters \\
+Performance UI & Chargement des graphiques Matplotlib $<1$s \\
+Modularité & Support pour l'ajout de nouveaux modules d'analyse \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\newpage
+\section{Architecture Technique}
+\label{sec:architecture}
+
+Le projet repose sur une architecture dite \textbf{"Clean Architecture"}, garantissant que la logique métier est totalement indépendante de l'interface graphique.
+
+\subsection{Structure des Dossiers}
+\begin{itemize}
+    \item \textbf{src/core/} : Le "Cœur" du système (Gestion de l'état, protocoles, exceptions).
+    \item \textbf{src/data/} : Couche d'accès aux données (Chargement Excel, Normalisation StandardScaler).
+    \item \textbf{src/ui/} : Système de design premium (Thème, composants réutilisables).
+    \item \textbf{src/modules/} : Modules d'analyse indépendants (ACP, Clustering, AFC, Cybersécurité).
+\end{itemize}
+
+\subsection{Stack Technologique}
+\begin{itemize}[leftmargin=*, label=$\cdot$]
+    \item \textbf{Langage :} Python 3.10+
+    \item \textbf{Interface Graphique :} Tkinter (Custom Premium Styling)
+    \item \textbf{Analyse :} Scikit-Learn (PCA, KMeans, RandomForest, Isolation Forest)
+    \item \textbf{Visualisation :} Matplotlib \& Seaborn
+    \item \textbf{Gestion de Données :} Pandas \& NumPy
+\end{itemize}
+
+\section{Spécifications Fonctionnelles}
+\label{sec:functional}
+
+\subsection{1. Module d'Analyse ACP (Analyse en Composantes Principales)}
+Permet de visualiser les corrélations entre les gares.
+\begin{itemize}
+    \item Visualisation du cercle des corrélations.
+    \item Plan factoriel des individus (Gares).
+    \item Matrice de variance expliquée (Scree plot).
+\end{itemize}
+
+\subsection{2. Module de Clustering IA}
+Segmentation automatique des gares en catégories :
+\begin{itemize}
+    \item Algorithme \textbf{K-Means} pour la création des groupes.
+    \item Classification par \textbf{Random Forest} pour prédire l'appartenance d'une nouvelle gare.
+    \item Formulaire interactif de prédiction de cluster.
+\end{itemize}
+
+\subsection{3. Module de Cybersécurité \& Détection d'Anomalies}
+Détection des données suspectes ou des gares aux statistiques anormales :
+\begin{itemize}
+    \item Algorithmes \textbf{Isolation Forest} et \textbf{Local Outlier Factor (LOF)}.
+    \item Consensus sur les profils à haut risque pour une vérification manuelle.
+\end{itemize}
+
+\newpage
+\section{Workflow de Données}
+\label{sec:datapipe}
+
+Le pipeline de données suit un processus rigoureux pour garantir la fiabilité des résultats :
+
+\begin{minimalbox}{Pipeline ETL}
+1. \textbf{Extraction:} Lecture du fichier Master Excel (Données des gares). \\
+2. \textbf{Nettoyage:} Gestion des valeurs manquantes (imputation par la moyenne). \\
+3. \textbf{Transformation:} Normalisation (Z-score) via \texttt{StandardScaler} pour aligner les échelles de données. \\
+4. \textbf{Chargement:} Injection dans l'\texttt{AppContext} pour consommation par les modules.
+\end{minimalbox}
+
+\section{Conclusion}
+\label{sec:conclusion}
+\textbf{DataScope Professional} représente une solution de pointe pour l'analyse des gares, alliant rigueur académique et design d'entreprise. Son architecture modulaire permet une évolution constante vers de nouvelles méthodes d'analyse de données massives.
+
+\end{document}
